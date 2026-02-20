@@ -1,0 +1,63 @@
+{
+  "agent_name": "Ledger Parser Agent",
+  "agent_id": "699853a4dad6f4a9e9c2e06b",
+  "description": "Parses ledger PDF text, classifies each row as due/collection/return, converts dd/mm/yy dates to ISO, generates deterministic UUID v5 client_ids, applies incremental skip logic, and returns upsert-ready transaction records.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "summary": {
+      "total_rows": "number",
+      "to_insert": "number",
+      "skipped_duplicate": "number",
+      "skipped_old": "number",
+      "parse_errors": "number"
+    },
+    "records": [
+      {
+        "client_id": "string",
+        "party_name": "string",
+        "date": "string",
+        "bill_number": "string",
+        "amount": "number",
+        "transaction_type": "string",
+        "status": "string",
+        "skip_reason": "string"
+      }
+    ],
+    "errors": [
+      {
+        "raw_text": "string",
+        "error_description": "string"
+      }
+    ]
+  },
+  "example_response": {
+    "summary": {
+      "total_rows": 0,
+      "to_insert": 0,
+      "skipped_duplicate": 0,
+      "skipped_old": 0,
+      "parse_errors": 0
+    },
+    "records": [
+      {
+        "client_id": "sample string",
+        "party_name": "sample string",
+        "date": "sample string",
+        "bill_number": "sample string",
+        "amount": 0,
+        "transaction_type": "sample string",
+        "status": "sample string",
+        "skip_reason": "sample string"
+      }
+    ],
+    "errors": [
+      {
+        "raw_text": "sample string",
+        "error_description": "sample string"
+      }
+    ]
+  },
+  "schema_file": "response_schemas/ledger_parser_agent_response.json"
+}

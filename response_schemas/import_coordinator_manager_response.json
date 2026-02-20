@@ -1,0 +1,70 @@
+{
+  "agent_name": "Import Coordinator Manager",
+  "agent_id": "699853cb3c9685c27823bc96",
+  "description": "Detects file type (PDF vs image), routes to appropriate parsing sub-agent, aggregates import results (inserted/skipped/errors), and presents summary to admin.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "file_type": "string",
+    "file_name": "string",
+    "processing_status": "string",
+    "import_summary": {
+      "total_processed": "number",
+      "inserted": "number",
+      "skipped_duplicate": "number",
+      "skipped_old": "number",
+      "errors": "number",
+      "low_confidence": "number"
+    },
+    "needs_review": "boolean",
+    "review_items_count": "number",
+    "records": [
+      {
+        "id": "string",
+        "name": "string",
+        "date": "string",
+        "amount": "number",
+        "type": "string",
+        "status": "string",
+        "confidence": "number",
+        "skip_reason": "string"
+      }
+    ],
+    "next_steps": [
+      "string"
+    ],
+    "message": "string"
+  },
+  "example_response": {
+    "file_type": "sample string",
+    "file_name": "sample string",
+    "processing_status": "sample string",
+    "import_summary": {
+      "total_processed": 0,
+      "inserted": 0,
+      "skipped_duplicate": 0,
+      "skipped_old": 0,
+      "errors": 0,
+      "low_confidence": 0
+    },
+    "needs_review": false,
+    "review_items_count": 0,
+    "records": [
+      {
+        "id": "sample string",
+        "name": "sample string",
+        "date": "sample string",
+        "amount": 0,
+        "type": "sample string",
+        "status": "sample string",
+        "confidence": 0,
+        "skip_reason": "sample string"
+      }
+    ],
+    "next_steps": [
+      "sample string"
+    ],
+    "message": "sample string"
+  }
+}

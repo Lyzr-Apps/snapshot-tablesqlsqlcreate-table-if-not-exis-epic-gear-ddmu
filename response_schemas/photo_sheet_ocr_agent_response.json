@@ -1,0 +1,61 @@
+{
+  "agent_name": "Photo Sheet OCR Agent",
+  "agent_id": "699853a53c9685c27823bc90",
+  "description": "Preprocesses handwritten image, performs OCR with Urdu digit and text recognition, extracts grid structure (shops x dates x balances), normalizes Urdu shop names, and returns snapshot records.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "summary": {
+      "total_shops": "number",
+      "total_snapshots": "number",
+      "low_confidence_count": "number",
+      "extraction_errors": "number"
+    },
+    "city": "string",
+    "snapshots": [
+      {
+        "shop_name": "string",
+        "shop_name_urdu": "string",
+        "city": "string",
+        "date": "string",
+        "balance": "number",
+        "confidence": "number",
+        "needs_review": "boolean"
+      }
+    ],
+    "errors": [
+      {
+        "raw_text": "string",
+        "error_description": "string"
+      }
+    ]
+  },
+  "example_response": {
+    "summary": {
+      "total_shops": 0,
+      "total_snapshots": 0,
+      "low_confidence_count": 0,
+      "extraction_errors": 0
+    },
+    "city": "sample string",
+    "snapshots": [
+      {
+        "shop_name": "sample string",
+        "shop_name_urdu": "sample string",
+        "city": "sample string",
+        "date": "sample string",
+        "balance": 0,
+        "confidence": 0,
+        "needs_review": false
+      }
+    ],
+    "errors": [
+      {
+        "raw_text": "sample string",
+        "error_description": "sample string"
+      }
+    ]
+  },
+  "schema_file": "response_schemas/photo_sheet_ocr_agent_response.json"
+}

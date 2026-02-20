@@ -1,0 +1,86 @@
+{
+  "workflow": {
+    "nodes": [
+      {"id": "input_node", "type": "Input", "label": "File Upload", "nodeCategory": "input"},
+      {"id": "import_coordinator_manager", "type": "Agent", "label": "Import Coordinator Manager", "nodeCategory": "agent"},
+      {"id": "ledger_parser_agent", "type": "Agent", "label": "Ledger Parser Agent", "nodeCategory": "agent"},
+      {"id": "photo_sheet_ocr_agent", "type": "Agent", "label": "Photo Sheet OCR Agent", "nodeCategory": "agent"},
+      {"id": "ocr_correction_agent", "type": "Agent", "label": "OCR Correction Agent", "nodeCategory": "agent"},
+      {"id": "output_node", "type": "Output", "label": "Import Results", "nodeCategory": "end"}
+    ],
+    "edges": [
+      {"source": "input_node", "target": "import_coordinator_manager"},
+      {"source": "import_coordinator_manager", "target": "ledger_parser_agent"},
+      {"source": "import_coordinator_manager", "target": "photo_sheet_ocr_agent"},
+      {"source": "import_coordinator_manager", "target": "ocr_correction_agent"},
+      {"source": "ledger_parser_agent", "target": "output_node"},
+      {"source": "photo_sheet_ocr_agent", "target": "output_node"},
+      {"source": "ocr_correction_agent", "target": "output_node"}
+    ]
+  },
+  "agents": [
+    {
+      "node_id": "ledger_parser_agent",
+      "agent_id": "699853a4dad6f4a9e9c2e06b",
+      "name": "Ledger Parser Agent",
+      "description": "Parses ledger PDF text, classifies each row as due/collection/return, converts dd/mm/yy dates to ISO, generates deterministic UUID v5 client_ids, applies incremental skip logic, and returns upsert-ready transaction records.",
+      "role": "You are a specialized ledger PDF parser for Ch. Abdul Salam & Sons, a general sanitary supplier in Pakistan.",
+      "provider": "openai",
+      "model": "gpt-4o",
+      "temperature": 0.1,
+      "top_p": 1,
+      "agent_type": "json",
+      "capabilities": [],
+      "managed_agents": [],
+      "tool_configs": []
+    },
+    {
+      "node_id": "photo_sheet_ocr_agent",
+      "agent_id": "699853a53c9685c27823bc90",
+      "name": "Photo Sheet OCR Agent",
+      "description": "Preprocesses handwritten image, performs OCR with Urdu digit and text recognition, extracts grid structure (shops x dates x balances), normalizes Urdu shop names, and returns snapshot records.",
+      "role": "You are a specialized OCR agent for extracting data from handwritten Urdu outstanding balance sheets used by Ch. Abdul Salam & Sons during their biweekly tours across Pakistani cities.",
+      "provider": "openai",
+      "model": "gpt-4o",
+      "temperature": 0.2,
+      "top_p": 1,
+      "agent_type": "json",
+      "capabilities": [],
+      "managed_agents": [],
+      "tool_configs": []
+    },
+    {
+      "node_id": "import_coordinator_manager",
+      "agent_id": "699853cb3c9685c27823bc96",
+      "name": "Import Coordinator Manager",
+      "description": "Detects file type (PDF vs image), routes to appropriate parsing sub-agent, aggregates import results (inserted/skipped/errors), and presents summary to admin.",
+      "role": "You are the Import Coordinator Manager for Ch. Abdul Salam & Sons' Hybrid Import Bot. You orchestrate the import process by detecting file types and routing to specialized parsing agents.",
+      "provider": "openai",
+      "model": "gpt-4o",
+      "temperature": 0.2,
+      "top_p": 1,
+      "agent_type": "json",
+      "capabilities": ["manager"],
+      "managed_agents": [
+        {"id": "699853a4dad6f4a9e9c2e06b", "name": "Ledger Parser Agent"},
+        {"id": "699853a53c9685c27823bc90", "name": "Photo Sheet OCR Agent"}
+      ],
+      "tool_configs": []
+    },
+    {
+      "node_id": "ocr_correction_agent",
+      "agent_id": "699853cb207b94508982e5db",
+      "name": "OCR Correction Agent",
+      "description": "Displays OCR-extracted rows flagged as low-confidence, allows admin to review and correct shop names or amounts, and re-submits corrected records for upsert into shop_balance_snapshots.",
+      "role": "You are the OCR Correction Agent for Ch. Abdul Salam & Sons. You help administrators review and fix OCR extraction errors from handwritten outstanding balance sheets.",
+      "provider": "openai",
+      "model": "gpt-4o",
+      "temperature": 0.3,
+      "top_p": 1,
+      "agent_type": "json",
+      "capabilities": [],
+      "managed_agents": [],
+      "tool_configs": []
+    }
+  ]
+}

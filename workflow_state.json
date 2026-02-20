@@ -1,0 +1,49 @@
+{
+  "project": "Hybrid Import Bot for Ch. Abdul Salam & Sons",
+  "created_at": "2026-02-20",
+  "status": "agents_created",
+  "agents": {
+    "ledger_parser_agent": {
+      "agent_id": "699853a4dad6f4a9e9c2e06b",
+      "name": "Ledger Parser Agent",
+      "type": "sub-agent",
+      "model": "gpt-4o",
+      "provider": "openai",
+      "response_schema_file": "response_schemas/ledger_parser_agent_response.json"
+    },
+    "photo_sheet_ocr_agent": {
+      "agent_id": "699853a53c9685c27823bc90",
+      "name": "Photo Sheet OCR Agent",
+      "type": "sub-agent",
+      "model": "gpt-4o",
+      "provider": "openai",
+      "response_schema_file": "response_schemas/photo_sheet_ocr_agent_response.json"
+    },
+    "import_coordinator_manager": {
+      "agent_id": "699853cb3c9685c27823bc96",
+      "name": "Import Coordinator Manager",
+      "type": "manager",
+      "model": "gpt-4o",
+      "provider": "openai",
+      "managed_agents": [
+        "699853a4dad6f4a9e9c2e06b",
+        "699853a53c9685c27823bc90"
+      ],
+      "response_schema_file": "response_schemas/import_coordinator_manager_response.json"
+    },
+    "ocr_correction_agent": {
+      "agent_id": "699853cb207b94508982e5db",
+      "name": "OCR Correction Agent",
+      "type": "independent",
+      "model": "gpt-4o",
+      "provider": "openai",
+      "response_schema_file": "response_schemas/ocr_correction_agent_response.json"
+    }
+  },
+  "agent_ids": [
+    "699853a4dad6f4a9e9c2e06b",
+    "699853a53c9685c27823bc90",
+    "699853cb3c9685c27823bc96",
+    "699853cb207b94508982e5db"
+  ]
+}

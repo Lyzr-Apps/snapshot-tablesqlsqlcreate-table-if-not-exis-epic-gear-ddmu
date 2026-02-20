@@ -1,0 +1,60 @@
+{
+  "agent_name": "OCR Correction Agent",
+  "agent_id": "699853cb207b94508982e5db",
+  "description": "Displays OCR-extracted rows flagged as low-confidence, allows admin to review and correct shop names or amounts, and re-submits corrected records for upsert into shop_balance_snapshots.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "correction_summary": {
+      "total_reviewed": "number",
+      "corrected": "number",
+      "approved_as_is": "number",
+      "rejected": "number"
+    },
+    "corrected_records": [
+      {
+        "shop_id": "string",
+        "shop_name": "string",
+        "shop_name_urdu": "string",
+        "city": "string",
+        "date": "string",
+        "balance": "number",
+        "confidence": "number",
+        "status": "string",
+        "original_values": {
+          "shop_name": "string",
+          "balance": "number",
+          "date": "string"
+        }
+      }
+    ],
+    "message": "string"
+  },
+  "example_response": {
+    "correction_summary": {
+      "total_reviewed": 0,
+      "corrected": 0,
+      "approved_as_is": 0,
+      "rejected": 0
+    },
+    "corrected_records": [
+      {
+        "shop_id": "sample string",
+        "shop_name": "sample string",
+        "shop_name_urdu": "sample string",
+        "city": "sample string",
+        "date": "sample string",
+        "balance": 0,
+        "confidence": 0,
+        "status": "sample string",
+        "original_values": {
+          "shop_name": "sample string",
+          "balance": 0,
+          "date": "sample string"
+        }
+      }
+    ],
+    "message": "sample string"
+  }
+}
